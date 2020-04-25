@@ -1,1 +1,1 @@
-Welcome to the work-together-course-generator wiki!
+Ласкаво просимо до **Practifly** - платформи для створення та проходження курсів!
