@@ -73,3 +73,9 @@ mongodb://[username:password@]hostname[:port][/[database][?options]]
             _client = new MongoClient(_connectionString);
         }
 
+Для коректної роботи конфігурації необхідно додати данні до user-secrets, такі як рядок підключення та назва БД, з якою ми будем працювати у проекті:
+
+```
+dotnet user-secrets set "MongoDbOptions:DbUrl" "mongodb://localhost:27017"
+dotnet user-secrets set "MongoDbOptions:DbName" "CourseGeneratorDB"
+```
