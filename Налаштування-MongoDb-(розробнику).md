@@ -66,16 +66,16 @@ mongodb://[username:password@]hostname[:port][/[database][?options]]
 
 Рядок підключення необхідно передавати у конструктор класу `MongoClient`. У даному проекті реалізація відбувається у класі `MongoContext`, та має наступний вигляд:
 
-        public MongoContext(string dburl, string dbname)
+         public MongoContext(string dbUrl)
         {
-            _connectionString = dburl;
-            _mongoDbName = dbname;
-            _client = new MongoClient(_connectionString);
+            ConnectionString = dbUrl;            
+            _client = new MongoClient(ConnectionString);
+            var connection = new MongoUrlBuilder(dbUrl);
+            DbName = connection.DatabaseName;
         }
 
 Для коректної роботи конфігурації необхідно додати данні до user-secrets, такі як рядок підключення та назва БД, з якою ми будем працювати у проекті:
 
 ```
-dotnet user-secrets set "MongoDbOptions:DbUrl" "mongodb://localhost:27017"
-dotnet user-secrets set "MongoDbOptions:DbName" "CourseGeneratorDB"
+dotnet user-secrets set "ConnectionStrings:CourseGeneratorMongoDB" "mongodb://localhost:27017/CourseGeneratorDB"
 ```
