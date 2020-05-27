@@ -79,3 +79,5 @@ mongodb://[username:password@]hostname[:port][/[database][?options]]
 ```
 dotnet user-secrets set "ConnectionStrings:CourseGeneratorMongoDB" "mongodb://localhost:27017/CourseGeneratorDB"
 ```
+
+Вона має такий вигляд, тому що одразу містить назву базу даних, із якою працює програма, що дозволяє оптимізувати код.
